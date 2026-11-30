@@ -6,3 +6,4 @@ pack.json
 
 # quickstart sample must ship with the package
 !samples/quickstart/input/pack.json
+.tmp/
