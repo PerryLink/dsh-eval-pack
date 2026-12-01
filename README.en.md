@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-eval-pack-hero-en-dark.webp">
-  <img src="docs/assets/dsh-eval-pack-hero-en-light.webp" width="100%" alt="dsh-eval-pack banner: left, the plugin name, two value lines and the footer; right, a grade receipt — the expected and actual JSON documents differ only in key order and canonicalise to identical bytes (PASS), with case-01 pass, case-02 fail, case-03 pass, a 2/3 tally at 0.666667, failure case-02, pass@1 0.633333 and pass@3 0.9">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-en-light.webp" width="100%" alt="dsh-eval-pack banner: left, the plugin name, two value lines and the footer; right, a grade receipt — the expected and actual JSON documents differ only in key order and canonicalise to identical bytes (PASS), with case-01 pass, case-02 fail, case-03 pass, a 2/3 tally at 0.666667, failure case-02, pass@1 0.633333 and pass@3 0.9">
 </picture>
 
 # dsh-eval-pack
@@ -43,8 +43,8 @@ It does one thing: compare a small eval pack case by case with exact JSON equali
 - **Not a fit**: scenarios that need a model call, subjective scoring, or a real benchmark run — this package only grades and summarizes; it never runs the system under test.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-eval-pack-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-eval-pack-flow-v5-light.svg" width="100%" alt="dsh-eval-pack structure: 01 the pack gate — eval_pack_lint checks name, version, non-empty tasks and unique ids, and any failure throws; 02 the pairwise bench — expected from cases and actual from run.json sit on opposite sides and, once canonicalised, meet in one byte comparison: case-02 fails because 12.35 and 12.34 differ by one character, case-03 passes because unsorted keys sort to the same string; 03 the readouts — eval_summary gives 2/3, 0.666667 and failure case-02, and eval_pass_at_k gives pass@3 mean 0.9 via 1 − C(n−c,k)/C(n,k); everything is read-only — no file writes, no network, no model call">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-flow-v5-light.svg" width="100%" alt="dsh-eval-pack structure: 01 the pack gate — eval_pack_lint checks name, version, non-empty tasks and unique ids, and any failure throws; 02 the pairwise bench — expected from cases and actual from run.json sit on opposite sides and, once canonicalised, meet in one byte comparison: case-02 fails because 12.35 and 12.34 differ by one character, case-03 passes because unsorted keys sort to the same string; 03 the readouts — eval_summary gives 2/3, 0.666667 and failure case-02, and eval_pass_at_k gives pass@3 mean 0.9 via 1 − C(n−c,k)/C(n,k); everything is read-only — no file writes, no network, no model call">
 </picture>
 
 ## Three-step setup
@@ -152,11 +152,11 @@ summary: 2/3 passed (0.666667), failures: case-02
 pass@1 mean 0.633333; pass@3 mean 0.9
 ```
 
-![Real dsh-eval-pack quickstart run output](docs/assets/quickstart.png)
+![Real dsh-eval-pack quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/quickstart.png)
 
 *Synthetic sample → gold file `samples/quickstart/expected/result.json`; the command, timestamp, and output hashes are recorded in `screenshots.json` (`run_at` 2026-11-02T22:15:29+08:00, `output_sha256` starting with `2ba7ea50…`).*
 
-![Real dsh-eval-pack quickstart run output](docs/assets/dsh-eval-pack-demo.gif)
+![Real dsh-eval-pack quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

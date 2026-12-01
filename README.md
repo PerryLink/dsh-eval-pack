@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-eval-pack-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-eval-pack-hero-zh-light.webp" width="100%" alt="dsh-eval-pack 横幅：左侧是插件名、两行价值句与页脚；右侧是评分回执——expected 与 actual 两份 JSON 只有键序不同，规范化后逐字节相等（PASS），下方列出 case-01 pass、case-02 fail、case-03 pass、2/3 通过率 0.666667、失败项 case-02，以及 pass@1 0.633333 与 pass@3 0.9">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-zh-light.webp" width="100%" alt="dsh-eval-pack 横幅：左侧是插件名、两行价值句与页脚；右侧是评分回执——expected 与 actual 两份 JSON 只有键序不同，规范化后逐字节相等（PASS），下方列出 case-01 pass、case-02 fail、case-03 pass、2/3 通过率 0.666667、失败项 case-02，以及 pass@1 0.633333 与 pass@3 0.9">
 </picture>
 
 # dsh-eval-pack
@@ -43,8 +43,8 @@ dsh plugin --profile <profile> add dsh-eval-pack
 - **不适合**：需要调用模型、主观打分或跑真实 benchmark 的场景；本包只做评分与汇总，不运行被测对象。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-eval-pack-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-eval-pack-flow-v5-light.svg" width="100%" alt="dsh-eval-pack 结构图：01 结构闸门——eval_pack_lint 检查 pack.json 的 name、version、tasks 非空与 id 唯一，任一不过即抛错；02 逐条对账——cases 里的 expected 与 run.json 里的 actual 分列两侧，各自规范化后在一次逐字节比较中判定：case-02 因 “12.35” 与 “12.34” 差一个字符判 fail，case-03 键序不同但排序后同串判 pass；03 读数——eval_summary 给出 2/3、0.666667 与失败项 case-02，eval_pass_at_k 按 1 − C(n−c,k)/C(n,k) 给出 pass@3 均值 0.9；全程只读，不写文件、不联网、不调用模型">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-flow-v5-light.svg" width="100%" alt="dsh-eval-pack 结构图：01 结构闸门——eval_pack_lint 检查 pack.json 的 name、version、tasks 非空与 id 唯一，任一不过即抛错；02 逐条对账——cases 里的 expected 与 run.json 里的 actual 分列两侧，各自规范化后在一次逐字节比较中判定：case-02 因 “12.35” 与 “12.34” 差一个字符判 fail，case-03 键序不同但排序后同串判 pass；03 读数——eval_summary 给出 2/3、0.666667 与失败项 case-02，eval_pass_at_k 按 1 − C(n−c,k)/C(n,k) 给出 pass@3 均值 0.9；全程只读，不写文件、不联网、不调用模型">
 </picture>
 
 ## 三步上手
@@ -150,11 +150,11 @@ summary: 2/3 passed (0.666667), failures: case-02
 pass@1 mean 0.633333; pass@3 mean 0.9
 ```
 
-![dsh-eval-pack quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-eval-pack quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/quickstart.png)
 
 *合成样例 → 金标 `samples/quickstart/expected/result.json`；命令、时间与输出哈希见 `screenshots.json`（`run_at` 2026-11-02T22:15:29+08:00，`output_sha256` 以 `2ba7ea50…` 开头）。*
 
-![dsh-eval-pack quickstart 真实运行输出](docs/assets/dsh-eval-pack-demo.gif)
+![dsh-eval-pack quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 

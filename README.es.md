@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-eval-pack-hero-en-dark.webp">
-  <img src="docs/assets/dsh-eval-pack-hero-en-light.webp" width="100%" alt="Banner de dsh-eval-pack: a la izquierda, el nombre del plugin, dos líneas de valor y el pie; a la derecha, un recibo de evaluación: los JSON expected y actual solo difieren en el orden de las claves y se canonizan a bytes idénticos (PASS), con case-01 pass, case-02 fail, case-03 pass, un recuento 2/3 de 0.666667, fallo case-02, pass@1 0.633333 y pass@3 0.9">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-en-light.webp" width="100%" alt="Banner de dsh-eval-pack: a la izquierda, el nombre del plugin, dos líneas de valor y el pie; a la derecha, un recibo de evaluación: los JSON expected y actual solo difieren en el orden de las claves y se canonizan a bytes idénticos (PASS), con case-01 pass, case-02 fail, case-03 pass, un recuento 2/3 de 0.666667, fallo case-02, pass@1 0.633333 y pass@3 0.9">
 </picture>
 
 # dsh-eval-pack
@@ -43,8 +43,8 @@ Hace una sola cosa: compara un paquete de evaluación pequeño caso por caso con
 - **No adecuado para**: escenarios que necesitan llamadas a un modelo, puntuación subjetiva o un benchmark real — este paquete solo califica y resume; nunca ejecuta el sistema bajo prueba.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-eval-pack-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-eval-pack-flow-v5-light.svg" width="100%" alt="Estructura de dsh-eval-pack: 01 la puerta del paquete — eval_pack_lint comprueba name, version, tasks no vacío e ids únicos, y cualquier fallo lanza un error; 02 el banco por pares — expected de cases y actual de run.json se sitúan a ambos lados y, ya canonizados, se encuentran en una sola comparación byte a byte: case-02 falla porque 12.35 y 12.34 difieren en un carácter, case-03 pasa porque las claves desordenadas se ordenan al mismo texto; 03 las lecturas — eval_summary da 2/3, 0.666667 y el fallo case-02, y eval_pass_at_k da la media pass@3 0.9 con 1 − C(n−c,k)/C(n,k); todo es de solo lectura: sin escritura de archivos, sin red y sin llamadas a un modelo">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-flow-v5-light.svg" width="100%" alt="Estructura de dsh-eval-pack: 01 la puerta del paquete — eval_pack_lint comprueba name, version, tasks no vacío e ids únicos, y cualquier fallo lanza un error; 02 el banco por pares — expected de cases y actual de run.json se sitúan a ambos lados y, ya canonizados, se encuentran en una sola comparación byte a byte: case-02 falla porque 12.35 y 12.34 difieren en un carácter, case-03 pasa porque las claves desordenadas se ordenan al mismo texto; 03 las lecturas — eval_summary da 2/3, 0.666667 y el fallo case-02, y eval_pass_at_k da la media pass@3 0.9 con 1 − C(n−c,k)/C(n,k); todo es de solo lectura: sin escritura de archivos, sin red y sin llamadas a un modelo">
 </picture>
 
 ## Instalación en tres pasos
@@ -152,11 +152,11 @@ summary: 2/3 passed (0.666667), failures: case-02
 pass@1 mean 0.633333; pass@3 mean 0.9
 ```
 
-![Salida real de la ejecución del quickstart de dsh-eval-pack](docs/assets/quickstart.png)
+![Salida real de la ejecución del quickstart de dsh-eval-pack](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/quickstart.png)
 
 *Muestra sintética → archivo de oro `samples/quickstart/expected/result.json`; el comando, la marca de tiempo y los hashes de salida están en `screenshots.json` (`run_at` 2026-11-02T22:15:29+08:00, `output_sha256` que empieza por `2ba7ea50…`).*
 
-![Salida real de la ejecución del quickstart de dsh-eval-pack](docs/assets/dsh-eval-pack-demo.gif)
+![Salida real de la ejecución del quickstart de dsh-eval-pack](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

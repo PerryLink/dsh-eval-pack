@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-eval-pack-hero-en-dark.webp">
-  <img src="docs/assets/dsh-eval-pack-hero-en-light.webp" width="100%" alt="dsh-eval-pack बैनर: बाईं ओर प्लगइन का नाम, दो मूल्य पंक्तियाँ और फ़ुटर; दाईं ओर एक ग्रेड रसीद — expected और actual JSON में केवल कुंजियों का क्रम अलग है और कैनोनिकल करने पर बाइट-दर-बाइट समान (PASS) होते हैं, साथ में case-01 pass, case-02 fail, case-03 pass, 2/3 का स्कोर 0.666667, विफलता case-02, pass@1 0.633333 और pass@3 0.9">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-en-light.webp" width="100%" alt="dsh-eval-pack बैनर: बाईं ओर प्लगइन का नाम, दो मूल्य पंक्तियाँ और फ़ुटर; दाईं ओर एक ग्रेड रसीद — expected और actual JSON में केवल कुंजियों का क्रम अलग है और कैनोनिकल करने पर बाइट-दर-बाइट समान (PASS) होते हैं, साथ में case-01 pass, case-02 fail, case-03 pass, 2/3 का स्कोर 0.666667, विफलता case-02, pass@1 0.633333 और pass@3 0.9">
 </picture>
 
 # dsh-eval-pack
@@ -43,8 +43,8 @@ dsh plugin --profile <profile> add dsh-eval-pack
 - **किसके लिए नहीं**: मॉडल कॉल, व्यक्तिपरक स्कोरिंग या असली benchmark चाहिए ऐसे परिदृश्य — यह पैकेज केवल स्कोर और सारांश करता है; परीक्षणाधीन सिस्टम को कभी नहीं चलाता।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-eval-pack-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-eval-pack-flow-v5-light.svg" width="100%" alt="dsh-eval-pack संरचना: 01 पैक गेट — eval_pack_lint name, version, गैर-रिक्त tasks और अद्वितीय id जाँचता है, कोई भी विफलता त्रुटि देती है; 02 जोड़ीवार बेंच — cases का expected और run.json का actual दोनों ओर रहते हैं और कैनोनिकल होकर एक ही बाइट-तुलना में मिलते हैं: case-02 इसलिए विफल है कि 12.35 और 12.34 में एक अक्षर का अंतर है, case-03 इसलिए पास है कि अव्यवस्थित कुंजियाँ क्रम में लगकर एक ही स्ट्रिंग बनती हैं; 03 रीडआउट — eval_summary 2/3, 0.666667 और विफलता case-02 देता है, eval_pass_at_k 1 − C(n−c,k)/C(n,k) से pass@3 औसत 0.9 देता है; सब कुछ केवल-पढ़ने योग्य है — कोई फ़ाइल लेखन नहीं, कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-flow-v5-light.svg" width="100%" alt="dsh-eval-pack संरचना: 01 पैक गेट — eval_pack_lint name, version, गैर-रिक्त tasks और अद्वितीय id जाँचता है, कोई भी विफलता त्रुटि देती है; 02 जोड़ीवार बेंच — cases का expected और run.json का actual दोनों ओर रहते हैं और कैनोनिकल होकर एक ही बाइट-तुलना में मिलते हैं: case-02 इसलिए विफल है कि 12.35 और 12.34 में एक अक्षर का अंतर है, case-03 इसलिए पास है कि अव्यवस्थित कुंजियाँ क्रम में लगकर एक ही स्ट्रिंग बनती हैं; 03 रीडआउट — eval_summary 2/3, 0.666667 और विफलता case-02 देता है, eval_pass_at_k 1 − C(n−c,k)/C(n,k) से pass@3 औसत 0.9 देता है; सब कुछ केवल-पढ़ने योग्य है — कोई फ़ाइल लेखन नहीं, कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -152,11 +152,11 @@ summary: 2/3 passed (0.666667), failures: case-02
 pass@1 mean 0.633333; pass@3 mean 0.9
 ```
 
-![dsh-eval-pack quickstart का असली रन आउटपुट](docs/assets/quickstart.png)
+![dsh-eval-pack quickstart का असली रन आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/quickstart.png)
 
 *सिंथेटिक सैंपल → गोल्ड फ़ाइल `samples/quickstart/expected/result.json`; कमांड, समय और आउटपुट हैश `screenshots.json` में हैं (`run_at` 2026-11-02T22:15:29+08:00, `output_sha256` `2ba7ea50…` से शुरू)।*
 
-![dsh-eval-pack quickstart का असली रन आउटपुट](docs/assets/dsh-eval-pack-demo.gif)
+![dsh-eval-pack quickstart का असली रन आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 
