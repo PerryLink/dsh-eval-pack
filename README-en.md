@@ -158,7 +158,7 @@ pass@1 mean 0.633333; pass@3 mean 0.9
 
 ![Real dsh-eval-pack quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 Public/synthetic acceptance: re-run `node scripts/acceptance.mjs`; the rows are in `ACCEPTANCE.csv` (the `script` and `evidence_sha256` columns are omitted here):
 
@@ -298,7 +298,7 @@ pnpm gate                                                   # acceptance gate: r
 node samples/quickstart/run.mjs --check                     # synthetic sample, should print quickstart ok
 ```
 
-Current version `0.2.6` (matches `package.json`). Tests: `node --test test/*.test.mjs` all green (6 test files, 15 cases; `pnpm test` builds first). `lib/` is the tsc build output and is not committed (`.gitignore`), so run `pnpm build` before the sample or the tests.
+Current version `0.2.7` (matches `package.json`). Tests: `node --test test/*.test.mjs` all green (6 test files, 15 cases; `pnpm test` builds first). `lib/` is the tsc build output and is not committed (`.gitignore`), so run `pnpm build` before the sample or the tests.
 
 | Directory | Contents |
 |---|---|

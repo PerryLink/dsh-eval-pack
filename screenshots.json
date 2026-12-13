@@ -3,37 +3,42 @@
     "path": "docs/assets/quickstart.png",
     "kind": "quickstart",
     "alt": "dsh-eval-pack quickstart run on the shipped synthetic eval pack",
-    "caption": "Real run: node samples/quickstart/run.mjs on samples/quickstart/input (3 sample JSONs + one reference run); output matches samples/quickstart/expected/result.json.",
+    "caption": "Illustrative mockup: rendered from run: node samples/quickstart/run.mjs on samples/quickstart/input (3 sample JSONs + one reference run); output matches samples/quickstart/expected/result.json.",
     "command": "node samples/quickstart/run.mjs",
     "run_at": "2026-11-02T22:15:29+08:00",
     "output_sha256": "2ba7ea5016ceded8fdeb186844ddd89d51125920ad9fa4bee9eef888989ea7d1",
     "output_path": "samples/quickstart/expected/result.json",
     "log": "docs/assets/quickstart.log",
     "log_sha256": "bc94be001ab24a17449d124decbc283676a4ee46a61b1a18bd91613e0370594a",
-    "image_sha256": "f2e019f6129925293f80dc5147d77d4a92ff49a629a9becfa46452d08273ae0b"
+    "image_sha256": "f2e019f6129925293f80dc5147d77d4a92ff49a629a9becfa46452d08273ae0b",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-eval-pack-hero.png",
     "kind": "hero",
     "alt": "dsh-eval-pack terminal output",
-    "caption": "Real dsh-eval-pack local test run; 3 tests passed."
+    "caption": "Illustrative mockup: rendered from dsh-eval-pack local test run; 3 tests passed.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-eval-pack-demo.gif",
     "kind": "demo",
     "alt": "Animated dsh-eval-pack terminal session",
-    "caption": "The same run, assembled line by line."
+    "caption": "Illustrative mockup: The same run, assembled line by line.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-eval-pack-capability.png",
     "kind": "capability",
     "alt": "dsh-eval-pack real test run",
-    "caption": "Real command: node --test test/summary.test.mjs — 4 tests passed, 0 failed (canonical grading and run summary). Run 2026-11-01; the image is rendered from the captured terminal output."
+    "caption": "Illustrative mockup: rendered from command: node --test test/summary.test.mjs — 4 tests passed, 0 failed (canonical grading and run summary). Run 2026-11-01; the image is rendered from the captured terminal output.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-eval-pack-capability2.png",
     "kind": "capability",
     "alt": "dsh-eval-pack second capability run",
-    "caption": "Real command: node --test test/pass-at-k.test.mjs — 5 tests passed, 0 failed (Unbiased pass@k estimator with exact binomials.) Run 2026-11-01; rendered from the captured terminal output."
+    "caption": "Illustrative mockup: rendered from command: node --test test/pass-at-k.test.mjs — 5 tests passed, 0 failed (Unbiased pass@k estimator with exact binomials.) Run 2026-11-01; rendered from the captured terminal output.",
+    "illustrative": true
   }
 ]

@@ -156,7 +156,7 @@ pass@1 mean 0.633333; pass@3 mean 0.9
 
 ![dsh-eval-pack quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 公开/合成验收：重跑 `node scripts/acceptance.mjs`，逐行明细在 `ACCEPTANCE.csv`（此处省略 `script` 与 `evidence_sha256` 两列）：
 
@@ -296,7 +296,7 @@ pnpm gate                                                   # 验收门禁：重
 node samples/quickstart/run.mjs --check                     # 合成样例，结尾打印 quickstart ok
 ```
 
-当前版本 `0.2.6`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs` 全绿（6 个测试文件、15 个用例；`pnpm test` 已内置构建步骤）。`lib/` 是 tsc 构建产物、不入库（`.gitignore`），所以跑样例与测试前先 `pnpm build`。
+当前版本 `0.2.7`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs` 全绿（6 个测试文件、15 个用例；`pnpm test` 已内置构建步骤）。`lib/` 是 tsc 构建产物、不入库（`.gitignore`），所以跑样例与测试前先 `pnpm build`。
 
 | 目录 | 内容 |
 |---|---|

@@ -141,7 +141,7 @@ node samples/quickstart/run.mjs --json   # कैनोनिकल परिण
 node samples/quickstart/run.mjs --check  # दोबारा गणना और गोल्ड से तुलना, अंत में quickstart ok
 ```
 
-असली रन आउटपुट (`docs/assets/quickstart.log`, 2026-11-02 की रन):
+इलस्ट्रेटिव मॉकअप आउटपुट (`docs/assets/quickstart.log`, 2026-11-02 की रन):
 
 ```text
 $ node samples/quickstart/run.mjs
@@ -152,13 +152,13 @@ summary: 2/3 passed (0.666667), failures: case-02
 pass@1 mean 0.633333; pass@3 mean 0.9
 ```
 
-![dsh-eval-pack quickstart का असली रन आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/quickstart.png)
+![dsh-eval-pack quickstart का इलस्ट्रेटिव मॉकअप आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/quickstart.png)
 
 *सिंथेटिक सैंपल → गोल्ड फ़ाइल `samples/quickstart/expected/result.json`; कमांड, समय और आउटपुट हैश `screenshots.json` में हैं (`run_at` 2026-11-02T22:15:29+08:00, `output_sha256` `2ba7ea50…` से शुरू)।*
 
-![dsh-eval-pack quickstart का असली रन आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-demo.gif)
+![dsh-eval-pack quickstart का इलस्ट्रेटिव मॉकअप आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 सार्वजनिक/सिंथेटिक स्वीकृति: `node scripts/acceptance.mjs` दोबारा चलाएँ; पंक्तियाँ `ACCEPTANCE.csv` में हैं (यहाँ `script` और `evidence_sha256` कॉलम छोड़े गए हैं):
 
@@ -307,7 +307,7 @@ node samples/quickstart/run.mjs --check                     # सिंथेट
 | `test/` | `node --test`: 6 फ़ाइलें, 15 केस |
 | `samples/quickstart/` | सिंथेटिक इवैल पैक (3 केस + रन परिणाम + गोल्ड) और दोबारा चलाने योग्य `run.mjs` |
 | `scripts/` | `acceptance.mjs` (स्वीकृति दोबारा), `gate.mjs` (गेट), `lint.mjs`, `check-npm-name.mjs`, `gen-readme-assets.py` (चित्र) |
-| `docs/assets/` | हीरो बैनर (चार webp), संरचना चित्र (light/dark SVG जोड़ी) और असली रन स्क्रीनशॉट |
+| `docs/assets/` | हीरो बैनर (चार webp), संरचना चित्र (light/dark SVG जोड़ी) और इलस्ट्रेटिव मॉकअप स्क्रीनशॉट |
 
 README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनती हैं (Python: Pillow चार hero बैनर `hero-{zh,en}-{light,dark}.webp` बनाता है; `flow-v5-{light,dark}.svg` हाथ से लिखा संरचना चित्र है, light/dark, सभी पाँच भाषाओं में साझा) और दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py`।
 
