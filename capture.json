@@ -1,0 +1,60 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-eval-pack",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs",
+    "$ pnpm test"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs",
+    "pnpm test"
+  ],
+  "renderer": "plugins/_archive/growth/2026-10-17/asset-tools/render.mjs",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview capture pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-eval-pack-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T12:01:56.250Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-eval-pack-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-e/toolview-eval-pack-20261213/session.v4.jsonl",
+      "tool": "eval_grade",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-e/spec-dsh-eval-pack.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-c/scripts/capture-real-v2.mjs <token-url-file> toolview-eval-pack-20261213 eval_grade docs/assets/dsh-eval-pack-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"eval_grade\"]",
+        "card_state_ok": "[data-tool=\"eval_grade\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"eval_grade\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 4 real tool calls (eval_pack_lint → eval_grade case-02 → eval_summary → eval_pass_at_k); the capture expands the single [data-tool=\"eval_grade\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"eval_grade\" and the actual/expected JSON for case-02",
+        "input section shows {\"actual\":{\"amount\":\"12.34\",\"currency\":\"EUR\"},\"expected\":{\"amount\":\"12.35\",\"currency\":\"EUR\"}}",
+        "output section is the tool's real render() text: \"grade fail\"",
+        "the same fixture session contains the real outputs \"pack ok=true\", \"summary 2/3\" and \"pass@3 mean 0.9\"",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "b5f056567cf7afa9fd4b2497111b386f42eb4712e44dbcb1b62a1fe4dc666f08",
+      "image_bytes": 115801,
+      "alt": "dsh-eval-pack real tool-result card: the eval_grade call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the eval_grade tool result from a fixture session built with the plugin's real output — case-02 actual 12.34 vs expected 12.35 grades as fail, with pack lint, run summary (2/3) and pass@3 (mean 0.9) calls in the same turn. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-eval-pack-tool-card-2026-12-13.png"
+}

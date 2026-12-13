@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-en-light.webp" width="100%" alt="Banner do dsh-eval-pack: à esquerda, o nome do plugin, duas linhas de valor e o rodapé; à direita, um recibo de avaliação: os JSON expected e actual diferem apenas na ordem das chaves e canonicalizam para bytes idênticos (PASS), com case-01 pass, case-02 fail, case-03 pass, um placar 2/3 de 0.666667, falha case-02, pass@1 0.633333 e pass@3 0.9">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-eval-pack: a chamada eval_grade expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de saída real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>eval_grade</code> — os documentos JSON actual e expected de case-02 como entrada (diferem apenas na string de valor 0.01) e o veredicto de uma linha <code>grade fail</code> que a ferramenta realmente devolveu como saída. A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-eval-pack
 
@@ -298,7 +297,7 @@ pnpm gate                                                   # portão de aceita�
 node samples/quickstart/run.mjs --check                     # amostra sintética, deve imprimir quickstart ok
 ```
 
-Versão atual `0.2.1` (coincide com `package.json`). Testes: `node --test test/*.test.mjs` tudo verde (6 arquivos de teste, 15 casos; `pnpm test` compila antes). `lib/` é a saída do tsc e não é versionada (`.gitignore`), então rode `pnpm build` antes da amostra ou dos testes.
+Versão atual `0.2.9` (coincide com `package.json`). Testes: `node --test test/*.test.mjs` tudo verde (6 arquivos de teste, 15 casos; `pnpm test` compila antes). `lib/` é a saída do tsc e não é versionada (`.gitignore`), então rode `pnpm build` antes da amostra ou dos testes.
 
 | Diretório | Conteúdo |
 |---|---|
@@ -308,6 +307,8 @@ Versão atual `0.2.1` (coincide com `package.json`). Testes: `node --test test/*
 | `samples/quickstart/` | Pacote sintético (3 casos + resultado de execução + gabarito) e o `run.mjs` repetível |
 | `scripts/` | `acceptance.mjs` (repetição da aceitação), `gate.mjs` (portão), `lint.mjs`, `check-npm-name.mjs`, `gen-readme-assets.py` (imagens) |
 | `docs/assets/` | Banners hero (quatro webp), o diagrama de estrutura (par SVG claro/escuro) e a captura real da execução |
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-eval-pack-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python: o Pillow desenha os quatro banners hero `hero-{zh,en}-{light,dark}.webp`; o diagrama `flow-v5-{light,dark}.svg` é SVG escrito à mão, claro/escuro, compartilhado pelos cinco idiomas) e podem ser repetidas: `python scripts/gen-readme-assets.py`.
 

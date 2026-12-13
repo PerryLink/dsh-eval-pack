@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-en-light.webp" width="100%" alt="dsh-eval-pack बैनर: बाईं ओर प्लगइन का नाम, दो मूल्य पंक्तियाँ और फ़ुटर; दाईं ओर एक ग्रेड रसीद — expected और actual JSON में केवल कुंजियों का क्रम अलग है और कैनोनिकल करने पर बाइट-दर-बाइट समान (PASS) होते हैं, साथ में case-01 pass, case-02 fail, case-03 pass, 2/3 का स्कोर 0.666667, विफलता case-02, pass@1 0.633333 और pass@3 0.9">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-tool-card-2026-12-13.png" width="100%" alt="dsh-eval-pack का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में eval_grade कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>eval_grade</code> टूल-परिणाम का Web UI रेंडर — इनपुट में case-02 के actual और expected JSON दस्तावेज़ (केवल 0.01 की राशि-स्ट्रिंग में अंतर) और आउटपुट में टूल का वास्तविक एक-पंक्ति निर्णय <code>grade fail</code>। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-eval-pack
 
@@ -298,7 +297,7 @@ pnpm gate                                                   # स्वीकृ
 node samples/quickstart/run.mjs --check                     # सिंथेटिक सैंपल, quickstart ok प्रिंट करना चाहिए
 ```
 
-वर्तमान वर्ज़न `0.2.1` (`package.json` से मेल खाता है)। टेस्ट: `node --test test/*.test.mjs` सब हरे (6 टेस्ट फ़ाइलें, 15 केस; `pnpm test` पहले बिल्ड करता है)। `lib/` tsc का बिल्ड आउटपुट है और वर्जन-नियंत्रित नहीं (`.gitignore`), इसलिए सैंपल या टेस्ट से पहले `pnpm build` चलाएँ।
+वर्तमान वर्ज़न `0.2.9` (`package.json` से मेल खाता है)। टेस्ट: `node --test test/*.test.mjs` सब हरे (6 टेस्ट फ़ाइलें, 15 केस; `pnpm test` पहले बिल्ड करता है)। `lib/` tsc का बिल्ड आउटपुट है और वर्जन-नियंत्रित नहीं (`.gitignore`), इसलिए सैंपल या टेस्ट से पहले `pnpm build` चलाएँ।
 
 | निर्देशिका | सामग्री |
 |---|---|
@@ -308,6 +307,8 @@ node samples/quickstart/run.mjs --check                     # सिंथेट
 | `samples/quickstart/` | सिंथेटिक इवैल पैक (3 केस + रन परिणाम + गोल्ड) और दोबारा चलाने योग्य `run.mjs` |
 | `scripts/` | `acceptance.mjs` (स्वीकृति दोबारा), `gate.mjs` (गेट), `lint.mjs`, `check-npm-name.mjs`, `gen-readme-assets.py` (चित्र) |
 | `docs/assets/` | हीरो बैनर (चार webp), संरचना चित्र (light/dark SVG जोड़ी) और इलस्ट्रेटिव मॉकअप स्क्रीनशॉट |
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-eval-pack-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनती हैं (Python: Pillow चार hero बैनर `hero-{zh,en}-{light,dark}.webp` बनाता है; `flow-v5-{light,dark}.svg` हाथ से लिखा संरचना चित्र है, light/dark, सभी पाँच भाषाओं में साझा) और दोबारा चलाई जा सकती हैं: `python scripts/gen-readme-assets.py`।
 

@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-hero-zh-light.webp" width="100%" alt="dsh-eval-pack 横幅：左侧是插件名、两行价值句与页脚；右侧是评分回执——expected 与 actual 两份 JSON 只有键序不同，规范化后逐字节相等（PASS），下方列出 case-01 pass、case-02 fail、case-03 pass、2/3 通过率 0.666667、失败项 case-02，以及 pass@1 0.633333 与 pass@3 0.9">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-eval-pack/main/docs/assets/dsh-eval-pack-tool-card-2026-12-13.png" width="100%" alt="dsh-eval-pack 真实工具结果卡片：DeepSeek Harness Web UI 中 eval_grade 工具调用展开后的输入参数与真实输出报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>eval_grade</code> 工具结果的真实渲染——输入为 case-02 的 actual 与 expected 两份 JSON（只差 0.01 的金额字符串），输出为工具真实返回的一行评分结论 <code>grade fail</code>。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-eval-pack
 
@@ -296,7 +295,7 @@ pnpm gate                                                   # 验收门禁：重
 node samples/quickstart/run.mjs --check                     # 合成样例，结尾打印 quickstart ok
 ```
 
-当前版本 `0.2.7`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs` 全绿（6 个测试文件、15 个用例；`pnpm test` 已内置构建步骤）。`lib/` 是 tsc 构建产物、不入库（`.gitignore`），所以跑样例与测试前先 `pnpm build`。
+当前版本 `0.2.9`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs` 全绿（6 个测试文件、15 个用例；`pnpm test` 已内置构建步骤）。`lib/` 是 tsc 构建产物、不入库（`.gitignore`），所以跑样例与测试前先 `pnpm build`。
 
 | 目录 | 内容 |
 |---|---|
@@ -306,6 +305,8 @@ node samples/quickstart/run.mjs --check                     # 合成样例，结
 | `samples/quickstart/` | 合成评测包（3 样本 + run 结果 + 金标）与可复跑的 `run.mjs` |
 | `scripts/` | `acceptance.mjs`（验收复跑）、`gate.mjs`（门禁）、`lint.mjs`、`check-npm-name.mjs`、`gen-readme-assets.py`（配图） |
 | `docs/assets/` | hero 横幅（四版 webp）、结构图（深/浅双版 SVG）与真实运行截图 |
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-eval-pack-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python：Pillow 绘制四版 hero 横幅 `hero-{zh,en}-{light,dark}.webp`；`flow-v5-{light,dark}.svg` 为手写 SVG 结构图，深/浅双版、五语共用），可重复执行：`python scripts/gen-readme-assets.py`。
 
