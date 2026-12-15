@@ -31,12 +31,15 @@ Run:  python scripts/gen-readme-assets.py
 """
 from __future__ import annotations
 
+import json
 import os
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets")
+with open(os.path.join(ROOT, "package.json"), encoding="utf-8") as _fh:
+    PACKAGE_VERSION = json.load(_fh)["version"]
 
 FONT_CJK = r"C:\Windows\Fonts\msyh.ttc"
 FONT_CJK_BOLD = r"C:\Windows\Fonts\msyhbd.ttc"
@@ -214,7 +217,7 @@ HERO = {
         value=["一小包样本，逐条精确比对", "通过率、失败项与 pass@k，当场出"],
         sub="四个 R0 只读工具；不写文件、不联网、不调用模型",
         meta="pack.json · cases/*.json · run.json · 终端摘要",
-        foot="Apache-2.0 · PerryLink DSH plugin family · v0.1.1",
+        foot=f"Apache-2.0 · PerryLink DSH plugin family · v{PACKAGE_VERSION}",
         panel="评分回执 · eval_grade",
         panel_right="synthetic · 2026-11-02",
         expected="expected", actual="actual",
@@ -243,7 +246,7 @@ HERO = {
                "Pass rate, failures, pass@k — now"],
         sub="R0 read-only · no writes · no network · no model call",
         meta="pack.json · cases/*.json · run.json · terminal summary",
-        foot="Apache-2.0 · PerryLink DSH plugin family · v0.1.1",
+        foot=f"Apache-2.0 · PerryLink DSH plugin family · v{PACKAGE_VERSION}",
         panel="GRADE RECEIPT · eval_grade",
         panel_right="synthetic · 2026-11-02",
         expected="expected", actual="actual",
@@ -501,7 +504,7 @@ def flow_svg(skin: str) -> str:
     t(40, 50, "dsh-eval-pack", 28, s["text"], "700", MONO)
     t(40, 76, "one pack gate · one comparison gutter · two readouts", 15,
       s["sub"])
-    t(1060, 50, "R0 · v0.1.1 · no writes · no network · no model call", 13,
+    t(1060, 50, f"R0 · v{PACKAGE_VERSION} · no writes · no network · no model call", 13,
       s["faint"], "400", MONO, "end", maxw=480)
     t(1060, 74, "4 tools · 9 error codes · alpha · synthetic only", 13,
       s["faint"], "400", MONO, "end", maxw=480)
