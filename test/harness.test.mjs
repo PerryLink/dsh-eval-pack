@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createTools } from '../lib/plugin/tools.js'
+import { lintPack } from '../lib/core/harness.js'
 const tools = Object.fromEntries(createTools().map((t) => [t.name, t]))
 const exec = { callId: 'eval' }
 test('valid pack', async () => {
@@ -14,4 +15,11 @@ test('duplicate/empty pack', async () => {
 test('deterministic grade', async () => {
   assert.equal((await tools['eval_grade'].execute({ actual: { a: 1 }, expected: { a: 1 } }, exec)).pass, true)
   assert.equal((await tools['eval_grade'].execute({ actual: { a: 1 }, expected: { a: 2 } }, exec)).pass, false)
+})
+
+test('lint rejects whitespace-only names and task ids', () => {
+  const errors = lintPack({ name: '   ', version: ' ', tasks: [{ id: '   ' }] })
+  assert.ok(errors.includes('E_PACK_NAME'))
+  assert.ok(errors.includes('E_PACK_VERSION'))
+  assert.ok(errors.includes('E_TASK_ID'))
 })

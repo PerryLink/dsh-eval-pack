@@ -10,6 +10,7 @@ export type EvalErrorCode =
   | 'E_EVAL_SAMPLES'
   | 'E_EVAL_CORRECT'
   | 'E_EVAL_K'
+  | 'E_EVAL_TOO_LARGE'
 /**
  * Human-facing wording for every code this package can surface.
  * Renderer: `<一句人话>（E_CODE）｜下一步：<一个动作>` (Package Standard v1 §4).
@@ -24,6 +25,7 @@ const EVAL_HUMAN: Record<EvalErrorCode, { text: string; next: string }> = {
   E_EVAL_SAMPLES: { text: '采样数必须是正整数', next: '把 samples 改成 ≥1 的整数' },
   E_EVAL_CORRECT: { text: '正确的样本数超过了采样数', next: '确认 correct ≤ samples 再算 pass@k' },
   E_EVAL_K: { text: 'k 超过了采样数', next: '把 k 改成 1 到 samples 之间的整数' },
+  E_EVAL_TOO_LARGE: { text: 'pass@k 的采样数太大，精确组合数计算会耗时过长', next: '把 samples 控制在 100000 以内再计算' },
 }
 export function evalErrorMessage(code: EvalErrorCode): string {
   const human = EVAL_HUMAN[code]
@@ -33,15 +35,16 @@ export function lintPack(input: unknown): string[] {
   const errors: string[] = []
   if (!input || typeof input !== 'object') return ['E_PACK_NOT_OBJECT']
   const pack = input as Partial<EvalPack>
-  if (!pack.name || typeof pack.name !== 'string') errors.push('E_PACK_NAME')
-  if (!pack.version || typeof pack.version !== 'string') errors.push('E_PACK_VERSION')
+  if (typeof pack.name !== 'string' || pack.name.trim() === '') errors.push('E_PACK_NAME')
+  if (typeof pack.version !== 'string' || pack.version.trim() === '') errors.push('E_PACK_VERSION')
   if (!Array.isArray(pack.tasks) || pack.tasks.length === 0) errors.push('E_PACK_TASKS_EMPTY')
   else {
     const ids = new Set<string>()
     for (const task of pack.tasks) {
-      if (!task || typeof task.id !== 'string' || !task.id) { errors.push('E_TASK_ID'); continue }
-      if (ids.has(task.id)) errors.push(`E_TASK_DUPLICATE:${task.id}`)
-      ids.add(task.id)
+      const id = task && typeof task.id === 'string' ? task.id.trim() : ''
+      if (!id) { errors.push('E_TASK_ID'); continue }
+      if (ids.has(id)) errors.push(`E_TASK_DUPLICATE:${id}`)
+      ids.add(id)
     }
   }
   return errors
@@ -83,8 +86,9 @@ export function summarize(results: EvalResult[]): EvalSummary {
 
 function comb(n: number, k: number): bigint {
   if (k < 0 || k > n) return 0n
+  const kk = Math.min(k, n - k)
   let result = 1n
-  for (let i = 1n; i <= BigInt(k); i += 1n) result = (result * (BigInt(n) - BigInt(k) + i)) / i
+  for (let i = 1n; i <= BigInt(kk); i += 1n) result = (result * (BigInt(n) - BigInt(kk) + i)) / i
   return result
 }
 export interface PassAtKInput { task_id: string; samples: number; correct: number }
@@ -96,12 +100,14 @@ export interface PassAtKResult { task_id: string; k: number; n: number; c: numbe
 export function passAtK(task: PassAtKInput, k: number): PassAtKResult {
   const { samples, correct } = task
   if (!Number.isInteger(samples) || samples < 1) throw new Error(evalErrorMessage('E_EVAL_SAMPLES'))
+  if (samples > 100_000) throw new Error(evalErrorMessage('E_EVAL_TOO_LARGE'))
   if (!Number.isInteger(correct) || correct < 0 || correct > samples) throw new Error(evalErrorMessage('E_EVAL_CORRECT'))
   if (!Number.isInteger(k) || k < 1 || k > samples) throw new Error(evalErrorMessage('E_EVAL_K'))
   const denominator = comb(samples, k)
   const numerator = comb(samples - correct, k)
-  const value = 1 - Number(numerator) / Number(denominator)
-  return { task_id: task.task_id, k, n: samples, c: correct, pass_at_k: Math.round(value * 1e6) / 1e6 }
+  const diff = denominator - numerator
+  const scaled = (diff * 1_000_000n + denominator / 2n) / denominator
+  return { task_id: task.task_id, k, n: samples, c: correct, pass_at_k: Number(scaled) / 1_000_000 }
 }
 export function passAtKMean(tasks: PassAtKInput[], k: number): { k: number; tasks: PassAtKResult[]; mean: number } {
   const results = tasks.map((t) => passAtK(t, k))

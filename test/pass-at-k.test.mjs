@@ -40,3 +40,13 @@ test('the tool exposes the per-task and mean values', async () => {
   assert.equal(r.tasks[0].pass_at_k, 0.25)
   assert.equal(r.mean, 0.25)
 })
+
+test('large binomials do not overflow to NaN', () => {
+  const result = passAtK({ task_id: 'big', samples: 4000, correct: 2000 }, 1000)
+  assert.ok(Number.isFinite(result.pass_at_k))
+  assert.equal(result.pass_at_k, 1)
+})
+
+test('oversized sample counts are rejected before computing binomials', () => {
+  assert.throws(() => passAtK({ task_id: 'huge', samples: 100001, correct: 1 }, 1000), /E_EVAL_TOO_LARGE/)
+})
