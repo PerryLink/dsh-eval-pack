@@ -25,7 +25,7 @@
 <rect width="1100" height="660" fill="url(#dots)" opacity=".42"/>
 <text x="40" y="50" fill="#eef2fa" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" font-size="28" font-weight="700" text-anchor="start">dsh-eval-pack</text>
 <text x="40" y="76" fill="#a8b1c4" font-family="'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" text-anchor="start">one pack gate · one comparison gutter · two readouts</text>
-<text x="1060" y="50" fill="#737b8d" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" font-size="13" font-weight="400" text-anchor="end">R0 · v0.2.9 · no writes · no network · no model call</text>
+<text x="1060" y="50" fill="#737b8d" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" font-size="13" font-weight="400" text-anchor="end">R0 · v0.2.10 · no writes · no network · no model call</text>
 <text x="1060" y="74" fill="#737b8d" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace" font-size="13" font-weight="400" text-anchor="end">4 tools · 9 error codes · alpha · synthetic only</text>
 <line x1="40" y1="94" x2="1060" y2="94" stroke="#1b2434"/>
 <g filter="url(#soft)"><rect x="40" y="106" width="1020" height="118" rx="20" fill="#1b2231" stroke="#2e374b" stroke-width="1.2"/></g>
