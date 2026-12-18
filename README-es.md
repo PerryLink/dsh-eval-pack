@@ -10,7 +10,7 @@
 
 Un conjunto de herramientas de puntuación totalmente local para DeepSeek Harness: lint de la estructura del paquete, calificación determinista por igualdad JSON, resumen de una ejecución y estimación insesgada de pass@k — las cuatro herramientas son de solo lectura, sin red, sin llamadas a un modelo y sin subidas.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -297,7 +297,7 @@ pnpm gate                                                   # puerta de aceptaci
 node samples/quickstart/run.mjs --check                     # muestra sintética, debe imprimir quickstart ok
 ```
 
-Versión actual `0.2.11` (coincide con `package.json`). Pruebas: `node --test test/*.test.mjs` todo en verde (6 archivos de prueba, 15 casos; `pnpm test` compila primero). `lib/` es la salida de tsc y no se versiona (`.gitignore`), así que ejecuta `pnpm build` antes de la muestra o de las pruebas.
+Versión actual `0.2.12` (coincide con `package.json`). Pruebas: `node --test test/*.test.mjs` todo en verde (6 archivos de prueba, 15 casos; `pnpm test` compila primero). `lib/` es la salida de tsc y no se versiona (`.gitignore`), así que ejecuta `pnpm build` antes de la muestra o de las pruebas.
 
 | Directorio | Contenido |
 |---|---|

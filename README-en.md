@@ -10,7 +10,7 @@
 
 A purely local scoring toolkit for DeepSeek Harness: lint the pack structure, grade with deterministic JSON equality, summarize one run, and estimate unbiased pass@k — all four tools are read-only, with no network, no model call, and no upload.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -297,7 +297,7 @@ pnpm gate                                                   # acceptance gate: r
 node samples/quickstart/run.mjs --check                     # synthetic sample, should print quickstart ok
 ```
 
-Current version `0.2.11` (matches `package.json`). Tests: `node --test test/*.test.mjs` all green (6 test files, 15 cases; `pnpm test` builds first). `lib/` is the tsc build output and is not committed (`.gitignore`), so run `pnpm build` before the sample or the tests.
+Current version `0.2.12` (matches `package.json`). Tests: `node --test test/*.test.mjs` all green (6 test files, 15 cases; `pnpm test` builds first). `lib/` is the tsc build output and is not committed (`.gitignore`), so run `pnpm build` before the sample or the tests.
 
 | Directory | Contents |
 |---|---|
