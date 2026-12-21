@@ -297,7 +297,7 @@ pnpm gate                                                   # portão de aceita�
 node samples/quickstart/run.mjs --check                     # amostra sintética, deve imprimir quickstart ok
 ```
 
-Versão atual `0.2.13` (coincide com `package.json`). Testes: `node --test test/*.test.mjs` tudo verde (6 arquivos de teste, 15 casos; `pnpm test` compila antes). `lib/` é a saída do tsc e não é versionada (`.gitignore`), então rode `pnpm build` antes da amostra ou dos testes.
+Versão atual `0.2.14` (coincide com `package.json`). Testes: `node --test test/*.test.mjs` tudo verde (6 arquivos de teste, 15 casos; `pnpm test` compila antes). `lib/` é a saída do tsc e não é versionada (`.gitignore`), então rode `pnpm build` antes da amostra ou dos testes.
 
 | Diretório | Conteúdo |
 |---|---|
