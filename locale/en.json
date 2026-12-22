@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Eval pack lint & grader",
-    "description": "Compare a small eval pack case by case with exact JSON equality and get the pass rate, the failing ids, and pass@k on the spot."
+    "description": "Compare a small eval pack case by case with exact JSON equality and get the pass rate, failing ids, and pass@k on the spot.",
+    "detail": "See README-en.md: four R0 read-only local tools (eval_pack_lint, eval_grade, eval_summary, eval_pass_at_k) for deterministic JSON grading without network calls or LLM execution."
   }
 }

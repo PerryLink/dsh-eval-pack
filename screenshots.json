@@ -1,74 +1,15 @@
 [
   {
-    "path": "docs/assets/quickstart.png",
-    "kind": "quickstart",
-    "alt": "dsh-eval-pack quickstart run on the shipped synthetic eval pack",
-    "caption": "Illustrative mockup: rendered from run: node samples/quickstart/run.mjs on samples/quickstart/input (3 sample JSONs + one reference run); output matches samples/quickstart/expected/result.json.",
-    "command": "node samples/quickstart/run.mjs",
-    "run_at": "2026-11-02T22:15:29+08:00",
-    "output_sha256": "2ba7ea5016ceded8fdeb186844ddd89d51125920ad9fa4bee9eef888989ea7d1",
-    "output_path": "samples/quickstart/expected/result.json",
-    "log": "docs/assets/quickstart.log",
-    "log_sha256": "bc94be001ab24a17449d124decbc283676a4ee46a61b1a18bd91613e0370594a",
-    "image_sha256": "f2e019f6129925293f80dc5147d77d4a92ff49a629a9becfa46452d08273ae0b",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-eval-pack-hero.png",
-    "kind": "hero",
-    "alt": "dsh-eval-pack terminal output",
-    "caption": "Illustrative mockup: rendered from dsh-eval-pack local test run; 3 tests passed.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-eval-pack-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-eval-pack terminal session",
-    "caption": "Illustrative mockup: The same run, assembled line by line.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-eval-pack-capability.png",
-    "kind": "capability",
-    "alt": "dsh-eval-pack real test run",
-    "caption": "Illustrative mockup: rendered from command: node --test test/summary.test.mjs — 4 tests passed, 0 failed (canonical grading and run summary). Run 2026-11-01; the image is rendered from the captured terminal output.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-eval-pack-capability2.png",
-    "kind": "capability",
-    "alt": "dsh-eval-pack second capability run",
-    "caption": "Illustrative mockup: rendered from command: node --test test/pass-at-k.test.mjs — 5 tests passed, 0 failed (Unbiased pass@k estimator with exact binomials.) Run 2026-11-01; rendered from the captured terminal output.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-eval-pack-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
     "alt": "dsh-eval-pack real tool-result card: the eval_grade call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report",
-    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the eval_grade tool result from a fixture session built with the plugin's real output — case-02 actual 12.34 vs expected 12.35 grades as fail, with pack lint, run summary (2/3) and pass@3 (mean 0.9) calls in the same turn. Not a mockup.",
+    "caption": "Real screenshot (2026-12-13, DSH v0.3.0-rc.1): Web UI rendering of the eval_grade tool result showing case-02 failing on 12.34 vs 12.35 alongside pack lint, summary (2/3), and pass@3 (mean 0.9).",
     "real": true,
     "dsh_version": "dsh-v0.3.0-rc.1",
     "captured_at": "2026-12-13T12:01:56.250Z",
     "viewport": "1440x900",
     "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-e/toolview-eval-pack-20261213/session.v4.jsonl",
     "session_id": "toolview-eval-pack-20261213",
-    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-c/scripts/capture-real-v2.mjs <token-url-file> toolview-eval-pack-20261213 eval_grade docs/assets/dsh-eval-pack-tool-card-2026-12-13.png capture-facts.json",
-    "selectors": {
-      "tool_card": "[data-tool=\"eval_grade\"]",
-      "card_state_ok": "[data-tool=\"eval_grade\"][data-state=\"ok\"]",
-      "expand_turn_process": "button[data-turn-process]",
-      "expand_tool_group": "button[data-process-activity=\"tools\"]",
-      "expand_card": "[data-tool=\"eval_grade\"] [data-disclosure-row]"
-    },
-    "assertions": [
-      "the fixture session declares 4 real tool calls (eval_pack_lint → eval_grade case-02 → eval_summary → eval_pass_at_k); the capture expands the single [data-tool=\"eval_grade\"] card",
-      "card data-state == \"ok\" (data-variant \"others\")",
-      "card innerText contains \"eval_grade\" and the actual/expected JSON for case-02",
-      "input section shows {\"actual\":{\"amount\":\"12.34\",\"currency\":\"EUR\"},\"expected\":{\"amount\":\"12.35\",\"currency\":\"EUR\"}}",
-      "output section is the tool's real render() text: \"grade fail\"",
-      "the same fixture session contains the real outputs \"pack ok=true\", \"summary 2/3\" and \"pass@3 mean 0.9\"",
-      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
-    ],
     "image_sha256": "b5f056567cf7afa9fd4b2497111b386f42eb4712e44dbcb1b62a1fe4dc666f08",
     "image_bytes": 115801
   }

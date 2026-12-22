@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Eval pack 校验与评分",
-    "description": "把一小包评测样本逐条按 JSON 精确比对，当场拿到通过率、失败项和 pass@k。"
+    "description": "把一小包评测样本逐条按 JSON 精确比对，当场拿到通过率、失败项和 pass@k。",
+    "detail": "详见 README.md：提供 eval_pack_lint / eval_grade / eval_summary / eval_pass_at_k 四件 R0 只读工具，纯本地确定性比对，不联网也不调用模型。"
   }
 }
