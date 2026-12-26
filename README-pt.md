@@ -26,6 +26,8 @@ dsh plugin --profile web add dsh-eval-pack
 
 ```sh
 dsh --profile web --dump-config | grep dsh-eval-pack
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String dsh-eval-pack
 ```
 
 3. Execute a amostra sintética de início rápido incluída:

@@ -30,6 +30,8 @@
 export DSH_HOME="$(mktemp -d)"
 dsh plugin --profile <profile> add dsh-eval-pack
 dsh --profile <profile> --dump-config | grep dsh-eval-pack
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-eval-pack
 ```
 
 ## The tool cannot find an input

@@ -25,15 +25,20 @@ dsh plugin --profile web add dsh-eval-pack
 2. 确认挂载生效：
 
 ```sh
+# macOS / Linux
 dsh --profile web --dump-config | grep dsh-eval-pack
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String dsh-eval-pack
 ```
 
-3. 使用随包附带的合成样例快速试跑：
+3. 使用随包附带的合成样例快速试跑，或在对话中直接首跑：
 
 ```sh
 pnpm install --frozen-lockfile && pnpm build
 node samples/quickstart/run.mjs --check
 ```
+
+**首跑对话示例**：*「用 `eval_pack_lint` 校验 `pack.json` 的结构，并用 `eval_grade` 比对 `expected` 与 `actual` 的输出差异。」*
 
 ## 核心能力
 

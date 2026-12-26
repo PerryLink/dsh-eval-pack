@@ -25,15 +25,20 @@ dsh plugin --profile web add dsh-eval-pack
 2. Verify the mounted row:
 
 ```sh
+# macOS / Linux
 dsh --profile web --dump-config | grep dsh-eval-pack
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String dsh-eval-pack
 ```
 
-3. Run the bundled synthetic quickstart sample:
+3. Run the bundled synthetic quickstart sample, or try it directly in chat:
 
 ```sh
 pnpm install --frozen-lockfile && pnpm build
 node samples/quickstart/run.mjs --check
 ```
+
+**First-run chat prompt:** *"Lint `pack.json` with `eval_pack_lint`, then run `eval_grade` to compare `expected` vs `actual` outputs."*
 
 ## Core Capabilities
 
