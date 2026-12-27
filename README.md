@@ -10,6 +10,11 @@
 
 *真实截图（2026-12-13，DSH `dsh-v0.3.0-rc.1`）：Web UI 中 `eval_grade` 对 `case-02`（`12.34` vs `12.35`）返回 `grade fail`，同轮串联 `eval_pack_lint`、`eval_summary`（2/3）与 `eval_pass_at_k`（pass@3 均值 0.9）。*
 
+
+### 装完后第一句试试
+
+> 我用自带样例跑一次评测：3 个样本里过了几个、哪个没过、pass@3 是多少？
+
 ## 简介
 
 `dsh-eval-pack` 是面向 DeepSeek Harness 的纯本地确定性评测包校验与评分插件：提供 `eval_pack_lint`、`eval_grade`、`eval_summary` 与 `eval_pass_at_k` 四件 R0 只读工具，用于检验评测包结构、执行规范化 JSON 相等评分、汇总通过率并计算无偏 `pass@k`（`1 - C(n-c, k) / C(n, k)`）。
@@ -39,6 +44,11 @@ node samples/quickstart/run.mjs --check
 ```
 
 **首跑对话示例**：*「用 `eval_pack_lint` 校验 `pack.json` 的结构，并用 `eval_grade` 比对 `expected` 与 `actual` 的输出差异。」*
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -75,7 +85,7 @@ node samples/quickstart/run.mjs --check
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行时依赖 · 最近核验 `dsh-v0.4.0-alpha.1`（2026-12-24）
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行时依赖 · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
