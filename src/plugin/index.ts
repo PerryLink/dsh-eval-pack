@@ -3,6 +3,8 @@ import { createTools } from './tools.js'
 export const name = 'dsh-eval-pack'
 export const inject = ['tools']
 export async function apply(ctx: Context): Promise<void> {
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const registerAll = (): Array<() => void> => {
     const disposers: Array<() => void> = []
     for (const tool of createTools()) {
