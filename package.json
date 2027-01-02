@@ -1,6 +1,6 @@
 {
   "name": "dsh-eval-pack",
-  "version": "0.2.17",
+  "version": "0.2.18",
   "description": "Local deterministic eval-pack linter and exact JSON equality grader for DeepSeek Harness: validates pack schemas, grades cases, summarizes pass rates, and computes unbiased pass@k.",
   "type": "module",
   "main": "./lib/plugin/index.js",
